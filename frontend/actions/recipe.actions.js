@@ -22,6 +22,26 @@ function normalizeTitle(title) {
     .join(" ");
 }
 
+// Helper function to parse JSON string fields from database
+function parseRecipeFields(recipe) {
+  if (!recipe) return recipe;
+  
+  const parsed = { ...recipe };
+  const fieldsToParse = ["ingredients", "instructions", "nutrition", "tips", "substitutions"];
+  
+  fieldsToParse.forEach((field) => {
+    if (typeof parsed[field] === "string") {
+      try {
+        parsed[field] = JSON.parse(parsed[field]);
+      } catch (e) {
+        console.error(`Failed to parse ${field}:`, e);
+      }
+    }
+  });
+  
+  return parsed;
+}
+
 // Helper function to fetch image from Unsplash
 async function fetchRecipeImage(recipeName) {
   try {
@@ -120,7 +140,7 @@ export async function getOrGenerateRecipe(formData) {
 
         return {
           success: true,
-          recipe: searchData.data[0],
+          recipe: parseRecipeFields(searchData.data[0]),
           recipeId: searchData.data[0].id,
           isSaved: isSaved,
           fromDatabase: true,
@@ -133,7 +153,7 @@ export async function getOrGenerateRecipe(formData) {
     // Step 2: Recipe doesn't exist, generate with Gemini
     console.log("🤖 Recipe not found, generating with Gemini...");
 
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
+    const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash-lite" });
 
     const prompt = `
 You are a professional chef and recipe expert. Generate a detailed recipe for: "${normalizedTitle}"
@@ -278,14 +298,14 @@ Guidelines:
         description: recipeData.description,
         cuisine,
         category,
-        ingredients: recipeData.ingredients,
-        instructions: recipeData.instructions,
+        ingredients: JSON.stringify(recipeData.ingredients),
+        instructions: JSON.stringify(recipeData.instructions),
         prepTime: Number(recipeData.prepTime),
         cookTime: Number(recipeData.cookTime),
         servings: Number(recipeData.servings),
-        nutrition: recipeData.nutrition,
-        tips: recipeData.tips,
-        substitutions: recipeData.substitutions,
+        nutrition: JSON.stringify(recipeData.nutrition),
+        tips: JSON.stringify(recipeData.tips),
+        substitutions: JSON.stringify(recipeData.substitutions),
         imageUrl: imageUrl || "",
         isPublic: true,
         author: user.id,
@@ -533,7 +553,7 @@ export async function getRecipesByPantryIngredients() {
 
     console.log("🥘 Finding recipes for ingredients:", ingredients);
 
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
     const prompt = `
 You are a professional chef. Given these available ingredients: ${ingredients}
@@ -625,7 +645,7 @@ export async function getSavedRecipes() {
 
     return {
       success: true,
-      recipes,
+      recipes: recipes.map(parseRecipeFields),
       count: recipes.length,
     };
   } catch (error) {

@@ -19,7 +19,10 @@ export default async function DashboardPage() {
 
   const recipeOfTheDay = recipeData?.recipe;
   const categories = categoriesData?.categories || [];
-  const areas = areasData?.areas || [];
+  const rawAreas = areasData?.areas || [];
+  const areas = Array.from(
+    new Map(rawAreas.map((item) => [item.strArea, item])).values()
+  );
 
   return (
     <div className="min-h-screen bg-stone-50 py-16 px-4">

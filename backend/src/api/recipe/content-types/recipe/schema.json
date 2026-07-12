@@ -56,11 +56,11 @@
       ]
     },
     "ingredients": {
-      "type": "json",
+      "type": "text",
       "required": true
     },
     "instructions": {
-      "type": "json",
+      "type": "text",
       "required": true
     },
     "imageUrl": {
@@ -93,13 +93,13 @@
       "type": "integer"
     },
     "nutrition": {
-      "type": "json"
+      "type": "text"
     },
     "tips": {
-      "type": "json"
+      "type": "text"
     },
     "substitutions": {
-      "type": "json"
+      "type": "text"
     }
   }
 }
