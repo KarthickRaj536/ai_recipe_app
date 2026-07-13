@@ -63,14 +63,18 @@ function RecipeContent() {
     fn: removeFromCollection,
   } = useFetch(removeRecipeFromCollection);
 
-  // Fetch recipe on mount
+  // Fetch recipe on mount or when recipeName parameter changes
   useEffect(() => {
-    if (recipeName && !recipe) {
-      const formData = new FormData();
-      formData.append("recipeName", recipeName);
-      fetchRecipe(formData);
+    if (recipeName) {
+      const isDifferentRecipe = !recipe || recipe.title?.toLowerCase() !== recipeName.toLowerCase();
+      if (isDifferentRecipe) {
+        setRecipe(null);
+        const formData = new FormData();
+        formData.append("recipeName", recipeName);
+        fetchRecipe(formData);
+      }
     }
-  }, [recipeName]);
+  }, [recipeName, recipe]);
 
   // Update recipe when data arrives
   useEffect(() => {
