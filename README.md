@@ -7,7 +7,7 @@
 [![Arcjet](https://img.shields.io/badge/Arcjet-Security-000000?style=for-the-badge)](https://arcjet.com/)
 [![Gemini](https://img.shields.io/badge/Google_Gemini-AI-orange?style=for-the-badge&logo=google-gemini)](https://deepmind.google/technologies/gemini/)
 
-**Servd** is a premium, AI-powered recipe discovery and smart pantry management application. Using Google's state-of-the-art **Gemini 2.5 Flash Lite** model, Servd allows you to snap a photo of your fridge, identify your ingredients, and instantly generate delicious, tailored recipes. Keep track of what you have, save your favorite recipes, export them as premium PDFs, and experience next-level cooking.
+**Servd** is a premium, AI-powered recipe discovery and smart pantry management application. Using Google's state-of-the-art **Gemini 3.1 Flash Lite** model, Servd allows you to snap a photo of your fridge, identify your ingredients, and instantly generate delicious, tailored recipes. Keep track of what you have, save your favorite recipes, export them as premium PDFs, and experience next-level cooking.
 
 ---
 
@@ -19,7 +19,7 @@
 *   **Smart Suggestions:** Discover recipes you can cook instantly using your current pantry stock.
 
 ### 🤖 AI Recipe Generation
-*   **Personal Chef in Your Pocket:** Generate detailed, step-by-step recipes on demand via **Gemini 2.5 Flash**.
+*   **Personal Chef in Your Pocket:** Generate detailed, step-by-step recipes on demand via **Gemini 3.1 Flash Lite**.
 *   **Visual Enhancements:** Dynamic recipe imagery integration via the **Unsplash API**.
 *   **Detailed Information:** Complete nutrition estimates (calories, protein, fat, carbs), cooking tips, prep times, and dietary substitutions.
 
