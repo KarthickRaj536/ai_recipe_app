@@ -48,9 +48,13 @@ export default function SavedRecipesPage() {
         {/* Recipes Grid */}
         {!loading && recipes.length > 0 && (
           <div className="grid md:grid-cols-2 gap-6">
-            {recipes.map((recipe) => (
+            {recipes.map((recipe, index) => (
               <RecipeCard
-                key={recipe.documentId}
+                key={
+                  recipe?.documentId ??
+                  recipe?.id ??
+                  `${recipe?.title ?? "recipe"}-${index}`
+                }
                 recipe={recipe}
                 variant="list"
               />

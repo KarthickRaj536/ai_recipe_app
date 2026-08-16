@@ -233,9 +233,9 @@ export default function PantryPage() {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {items.map((item) => (
+              {items.map((item, idx) => (
                 <div
-                  key={item.documentId}
+                  key={item.documentId ?? item.id ?? idx}
                   className="bg-white p-5 border-2 border-stone-200 hover:border-orange-600 hover:shadow-lg transition-all"
                 >
                   {editingId === item.documentId ? (

@@ -9,6 +9,8 @@ const isProtectedRoute = createRouteMatcher([
   "/dashboard(.*)",
 ]);
 
+const isAuthRoute = createRouteMatcher(["/sign-in(.*)", "/sign-up(.*)"]);
+
 // Arcjet global protection
 const aj = arcjet({
   key: process.env.ARCJET_KEY,
@@ -30,15 +32,18 @@ const aj = arcjet({
 });
 
 export default clerkMiddleware(async (auth, req) => {
-  // Apply Arcjet protection FIRST (before Clerk auth check)
+  const { userId } = await auth();
+
+  if (userId && isAuthRoute(req)) {
+    return NextResponse.redirect(new URL("/dashboard", req.url));
+  }
+
+  // Apply Arcjet protection before Clerk auth checks.
   const decision = await aj.protect(req);
 
   if (decision.isDenied()) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
-
-  // Then apply Clerk authentication
-  const { userId } = await auth();
 
   if (!userId && isProtectedRoute(req)) {
     const { redirectToSignIn } = await auth();
