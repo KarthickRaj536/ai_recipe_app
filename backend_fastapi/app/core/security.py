@@ -8,7 +8,7 @@ security_scheme = HTTPBearer(auto_error=False)
 def verify_token(credentials: HTTPAuthorizationCredentials = Security(security_scheme)):
     valid_tokens = {
         str(t).strip()
-        for t in [settings.STRAPI_API_TOKEN, settings.API_TOKEN]
+        for t in [settings.API_TOKEN, settings.STRAPI_API_TOKEN]
         if t and str(t).strip()
     }
 

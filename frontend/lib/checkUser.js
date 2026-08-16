@@ -1,12 +1,11 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 
-const STRAPI_URL =
-  process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:8000";
-const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_TOKEN = process.env.API_TOKEN;
 
 const getAuthHeaders = (includeJson = false) => {
   const headers = {
-    Authorization: `Bearer ${STRAPI_API_TOKEN}`,
+    Authorization: `Bearer ${API_TOKEN}`,
   };
 
   if (includeJson) {
@@ -34,8 +33,8 @@ export const checkUser = async () => {
     return null;
   }
 
-  if (!STRAPI_API_TOKEN) {
-    console.error("❌ STRAPI_API_TOKEN is missing in env");
+  if (!API_TOKEN) {
+    console.error("❌ API_TOKEN is missing in env");
     return null;
   }
 
@@ -43,8 +42,8 @@ export const checkUser = async () => {
   const subscriptionTier = has({ plan: "pro" }) ? "pro" : "free";
 
   try {
-    const lookupUrl = `${STRAPI_URL}/api/users?clerkId=${encodeURIComponent(user.id)}`;
-    const legacyLookupUrl = `${STRAPI_URL}/api/users?filters[clerkId][$eq]=${encodeURIComponent(user.id)}`;
+    const lookupUrl = `${API_URL}/api/users?clerkId=${encodeURIComponent(user.id)}`;
+    const legacyLookupUrl = `${API_URL}/api/users?filters[clerkId][$eq]=${encodeURIComponent(user.id)}`;
 
     const existingUserResponse = await fetch(lookupUrl, {
       headers: getAuthHeaders(),
@@ -71,7 +70,7 @@ export const checkUser = async () => {
       const userTier = existingUser.subscriptionTier || existingUser.subscription_tier || "free";
 
       if (userTier !== subscriptionTier) {
-        await fetch(`${STRAPI_URL}/api/users/${existingUser.id}`, {
+        await fetch(`${API_URL}/api/users/${existingUser.id}`, {
           method: "PUT",
           headers: getAuthHeaders(true),
           body: JSON.stringify({ subscriptionTier }),
@@ -81,7 +80,7 @@ export const checkUser = async () => {
       return { ...existingUser, subscriptionTier };
     }
 
-    const rolesResponse = await fetch(`${STRAPI_URL}/api/users-permissions/roles`, {
+    const rolesResponse = await fetch(`${API_URL}/api/users-permissions/roles`, {
       headers: getAuthHeaders(),
       cache: "no-store",
     });
@@ -111,7 +110,7 @@ export const checkUser = async () => {
       ...(authenticatedRole ? { role: authenticatedRole.id } : {}),
     };
 
-    const newUserResponse = await fetch(`${STRAPI_URL}/api/users`, {
+    const newUserResponse = await fetch(`${API_URL}/api/users`, {
       method: "POST",
       headers: getAuthHeaders(true),
       body: JSON.stringify(userData),

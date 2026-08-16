@@ -89,10 +89,12 @@ Servd helps users turn their pantry into meals. Users can scan ingredients, trac
 
 - Node.js 20+
 - npm
+- Python 3.11+
 - A Clerk account and Clerk keys
 - A Google Gemini API key
-- A Strapi project configured with API token access
-- Arcjet key for request protection
+- A database for FastAPI (Postgres/Neon or local SQLite)
+- An Arcjet key for request protection
+- An Unsplash key only if you want recipe image fallback images
 
 ### 1) Install backend dependencies
 
@@ -103,7 +105,32 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Run the FastAPI app:
+Create the backend env file at [backend_fastapi/.env](backend_fastapi/.env) with the FastAPI config:
+
+```env
+# FastAPI Server Configuration
+HOST=0.0.0.0
+PORT=8000
+
+# Shared auth token used by the frontend when calling FastAPI
+API_TOKEN=your_shared_api_token_here
+
+# Database configuration
+DATABASE_CLIENT=postgres
+DATABASE_HOST=your_db_host
+DATABASE_PORT=5432
+DATABASE_NAME=your_database_name
+DATABASE_USERNAME=your_db_user
+DATABASE_PASSWORD=your_db_password
+DATABASE_SSL=true
+
+# CORS
+CORS_ORIGINS=["http://localhost:3000","http://127.0.0.1:3000"]
+```
+
+Important: the same `API_TOKEN` value must be copied into the frontend env file so the browser and backend agree on the shared secret.
+
+Then run the FastAPI app:
 
 ```bash
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
@@ -122,11 +149,11 @@ cd ../frontend
 npm install
 ```
 
-Create a `.env.local` file in the frontend root:
+Create the frontend env file at [frontend/.env.local](frontend/.env.local):
 
 ```env
-NEXT_PUBLIC_STRAPI_URL=http://localhost:8000
-STRAPI_API_TOKEN=your_backend_api_token_if_needed
+NEXT_PUBLIC_API_URL=http://localhost:8000
+API_TOKEN=your_shared_api_token_here
 
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
 CLERK_SECRET_KEY=your_clerk_secret_key

@@ -5,9 +5,8 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { freePantryScans, proTierLimit } from "@/lib/arcjet";
 import { request } from "@arcjet/next";
 
-const STRAPI_URL =
-  process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
-const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_TOKEN = process.env.API_TOKEN;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
 const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
@@ -140,14 +139,14 @@ export async function saveToPantry(formData) {
       throw new Error("No ingredients to save");
     }
 
-    // Create pantry items in Strapi
+    // Create pantry items in FastAPI
     const savedItems = [];
     for (const ingredient of ingredients) {
-      const response = await fetch(`${STRAPI_URL}/api/pantry-items`, {
+      const response = await fetch(`${API_URL}/api/pantry-items`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${STRAPI_API_TOKEN}`,
+          Authorization: `Bearer ${API_TOKEN}`,
         },
         body: JSON.stringify({
           data: {
@@ -191,11 +190,11 @@ export async function addPantryItemManually(formData) {
       throw new Error("Name and quantity are required");
     }
 
-    const response = await fetch(`${STRAPI_URL}/api/pantry-items`, {
+    const response = await fetch(`${API_URL}/api/pantry-items`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${STRAPI_API_TOKEN}`,
+        Authorization: `Bearer ${API_TOKEN}`,
       },
       body: JSON.stringify({
         data: {
@@ -235,10 +234,10 @@ export async function getPantryItems() {
     }
 
     const response = await fetch(
-      `${STRAPI_URL}/api/pantry-items?filters[owner][id][$eq]=${user.id}&sort=createdAt:desc`,
+      `${API_URL}/api/pantry-items?filters[owner][id][$eq]=${user.id}&sort=createdAt:desc`,
       {
         headers: {
-          Authorization: `Bearer ${STRAPI_API_TOKEN}`,
+          Authorization: `Bearer ${API_TOKEN}`,
         },
         cache: "no-store",
       }
@@ -273,10 +272,10 @@ export async function deletePantryItem(formData) {
 
     const itemId = formData.get("itemId");
 
-    const response = await fetch(`${STRAPI_URL}/api/pantry-items/${itemId}`, {
+    const response = await fetch(`${API_URL}/api/pantry-items/${itemId}`, {
       method: "DELETE",
       headers: {
-        Authorization: `Bearer ${STRAPI_API_TOKEN}`,
+        Authorization: `Bearer ${API_TOKEN}`,
       },
     });
 
@@ -306,11 +305,11 @@ export async function updatePantryItem(formData) {
     const name = formData.get("name");
     const quantity = formData.get("quantity");
 
-    const response = await fetch(`${STRAPI_URL}/api/pantry-items/${itemId}`, {
+    const response = await fetch(`${API_URL}/api/pantry-items/${itemId}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${STRAPI_API_TOKEN}`,
+        Authorization: `Bearer ${API_TOKEN}`,
       },
       body: JSON.stringify({
         data: {

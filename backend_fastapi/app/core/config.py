@@ -5,20 +5,20 @@ import os
 class Settings(BaseSettings):
     PROJECT_NAME: str = "AI Recipe FastAPI Backend"
     API_V1_STR: str = "/api"
-    
+
     # Database
     DATABASE_CLIENT: str = "postgres"
-    DATABASE_HOST: str = "ep-long-silence-at9zcczd-pooler.c-9.us-east-1.aws.neon.tech"
+    DATABASE_HOST: str = "localhost"
     DATABASE_PORT: int = 5432
-    DATABASE_NAME: str = "neondb"
-    DATABASE_USERNAME: str = "neondb_owner"
-    DATABASE_PASSWORD: str = "npg_iuTrWwVc4Ey6"
-    DATABASE_SSL: bool = True
+    DATABASE_NAME: str = "app_db"
+    DATABASE_USERNAME: str = "postgres"
+    DATABASE_PASSWORD: str = "postgres"
+    DATABASE_SSL: bool = False
     DATABASE_URL: str | None = None
-    
+
     # Secrets & Tokens
-    STRAPI_API_TOKEN: str | None = None
     API_TOKEN: str | None = None
+    STRAPI_API_TOKEN: str | None = None  # legacy compatibility only
     
     # CORS
     CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]

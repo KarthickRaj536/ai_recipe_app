@@ -1,7 +1,7 @@
 # FastAPI Backend Setup & Documentation
 
 ## Overview
-This directory contains the Python **FastAPI** backend for the **AI Recipe App**, fully migrated from Strapi v5 while preserving the existing **Neon PostgreSQL** database structure and application functionality.
+This directory contains the Python **FastAPI** backend for the **AI Recipe App**. It serves the app's pantry, recipe, and user APIs and connects to the project's PostgreSQL database.
 
 ## Project Structure
 ```text
@@ -41,7 +41,7 @@ backend_fastapi/
    ```bash
    pip install -r requirements.txt
    ```
-3. Create the database schema if your PostgreSQL database is new or missing the Strapi tables:
+3. Create the database schema if your PostgreSQL database is new or empty:
    ```bash
    python migrate.py create
    ```
