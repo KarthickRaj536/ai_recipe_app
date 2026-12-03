@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
   },
   accentBar: {
     height: 5,
-    backgroundColor: "#ea580c",
+    backgroundColor: "#2563eb",
     marginBottom: 15,
     borderRadius: 2,
   },
@@ -47,14 +47,14 @@ const styles = StyleSheet.create({
     color: "#44403c",
     fontWeight: "bold",
   },
-  badgeOrange: {
-    backgroundColor: "#ffedd5",
-    border: "1px solid #fed7aa",
+  badgeBlue: {
+    backgroundColor: "#dbeafe",
+    border: "1px solid #bfdbfe",
     borderRadius: 3,
     paddingHorizontal: 6,
     paddingVertical: 3,
     fontSize: 8,
-    color: "#ea580c",
+    color: "#2563eb",
     fontWeight: "bold",
   },
   recipeImage: {
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     fontFamily: "Times-Roman",
     fontWeight: "bold",
     color: "#1c1917",
-    borderBottom: "2px solid #ea580c",
+    borderBottom: "2px solid #2563eb",
     paddingBottom: 3,
     marginBottom: 8,
     textTransform: "uppercase",
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     width: "70%",
   },
   ingredientAmount: {
-    color: "#ea580c",
+    color: "#2563eb",
     fontWeight: "bold",
     textAlign: "right",
     width: "30%",
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   stepNumberText: {
-    color: "#ea580c",
+    color: "#2563eb",
     fontSize: 10,
     fontWeight: "bold",
     width: 15,
@@ -168,22 +168,22 @@ const styles = StyleSheet.create({
   },
   stepTip: {
     marginTop: 4,
-    backgroundColor: "#fff7ed",
-    borderLeft: "2px solid #ea580c",
+    backgroundColor: "#eff6ff",
+    borderLeft: "2px solid #2563eb",
     padding: 4,
     borderRadius: 2,
     fontSize: 8,
-    color: "#9a3412",
+    color: "#1e40af",
   },
   tipsSection: {
     marginTop: 15,
-    backgroundColor: "#fff7ed",
-    borderLeft: "3px solid #ea580c",
+    backgroundColor: "#eff6ff",
+    borderLeft: "3px solid #2563eb",
     padding: 8,
     borderRadius: 2,
   },
   tipText: {
-    color: "#9a3412",
+    color: "#1e40af",
     marginBottom: 4,
     lineHeight: 1.3,
   },
@@ -216,7 +216,7 @@ export function RecipePDF({ recipe }) {
           {/* Meta Info */}
           <View style={styles.metaContainer}>
             {recipe.cuisine && (
-              <Text style={styles.badgeOrange}>{recipe.cuisine.toUpperCase()}</Text>
+              <Text style={styles.badgeBlue}>{recipe.cuisine.toUpperCase()}</Text>
             )}
             {recipe.category && (
               <Text style={styles.badge}>{recipe.category.toUpperCase()}</Text>
@@ -308,7 +308,7 @@ export function RecipePDF({ recipe }) {
             {/* Chef's General Tips */}
             {recipe.tips && recipe.tips.length > 0 && (
               <View style={styles.tipsSection}>
-                <Text style={[styles.sectionTitle, { fontSize: 10, borderBottomColor: "#ea580c", color: "#9a3412", marginBottom: 6 }]}>
+                <Text style={[styles.sectionTitle, { fontSize: 10, borderBottomColor: "#2563eb", color: "#1e40af", marginBottom: 6 }]}>
                   Chef's Tips
                 </Text>
                 {recipe.tips.map((tip, i) => (

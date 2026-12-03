@@ -125,7 +125,7 @@ export default function PantryPage() {
         <div className="mb-4">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <Package className="w-16 h-16 text-orange-600" />
+              <Package className="w-16 h-16 text-blue-600" />
               <div>
                 <h1 className="text-4xl md:text-5xl font-bold text-stone-900 tracking-tight">
                   My Pantry
@@ -139,7 +139,7 @@ export default function PantryPage() {
             {/* Add to Pantry Button - Desktop */}
             <Button
               onClick={() => setIsModalOpen(true)}
-              className="hidden md:flex bg-orange-600 hover:bg-orange-700 text-white gap-2"
+              className="hidden md:flex bg-blue-600 hover:bg-blue-700 text-white gap-2"
               size="lg"
             >
               <Plus className="w-5 h-5" />
@@ -150,7 +150,7 @@ export default function PantryPage() {
           {/* Add to Pantry Button - Mobile (Full Width) */}
           <Button
             onClick={() => setIsModalOpen(true)}
-            className="md:hidden w-full bg-orange-600 hover:bg-orange-700 text-white gap-2 mb-4"
+            className="md:hidden w-full bg-blue-600 hover:bg-blue-700 text-white gap-2 mb-4"
             size="lg"
           >
             <Plus className="w-5 h-5" />
@@ -160,7 +160,7 @@ export default function PantryPage() {
           {/* Usage Stats */}
           {itemsData?.scansLimit !== undefined && (
             <div className="bg-white py-3 px-4 border-2 border-stone-200 inline-flex items-center gap-3">
-              <Sparkles className="w-5 h-5 text-orange-600" />
+              <Sparkles className="w-5 h-5 text-blue-600" />
               <div className="text-sm">
                 {itemsData.scansLimit === "unlimited" ? (
                   <>
@@ -212,7 +212,7 @@ export default function PantryPage() {
         {/* Loading State */}
         {loadingItems && (
           <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 className="w-12 h-12 text-orange-600 animate-spin mb-4" />
+            <Loader2 className="w-12 h-12 text-blue-600 animate-spin mb-4" />
             <p className="text-stone-500">Loading your pantry...</p>
           </div>
         )}
@@ -236,7 +236,7 @@ export default function PantryPage() {
               {items.map((item, idx) => (
                 <div
                   key={item.documentId ?? item.id ?? idx}
-                  className="bg-white p-5 border-2 border-stone-200 hover:border-orange-600 hover:shadow-lg transition-all"
+                  className="bg-white p-5 border-2 border-stone-200 hover:border-blue-600 hover:shadow-lg transition-all"
                 >
                   {editingId === item.documentId ? (
                     // Edit Mode
@@ -247,7 +247,7 @@ export default function PantryPage() {
                         onChange={(e) =>
                           setEditValues({ ...editValues, name: e.target.value })
                         }
-                        className="w-full px-3 py-2 border-2 border-stone-200 focus:outline-none focus:border-orange-600 text-sm"
+                        className="w-full px-3 py-2 border-2 border-stone-200 focus:outline-none focus:border-blue-600 text-sm"
                         placeholder="Ingredient name"
                       />
                       <input
@@ -259,7 +259,7 @@ export default function PantryPage() {
                             quantity: e.target.value,
                           })
                         }
-                        className="w-full px-3 py-2 border-2 border-stone-200 focus:outline-none focus:border-orange-600 text-sm"
+                        className="w-full px-3 py-2 border-2 border-stone-200 focus:outline-none focus:border-blue-600 text-sm"
                         placeholder="Quantity"
                       />
                       <div className="flex gap-2">
@@ -301,7 +301,7 @@ export default function PantryPage() {
                         <div className="flex gap-1">
                           <button
                             onClick={() => startEdit(item)}
-                            className="p-2 border-2 border-transparent hover:border-orange-600 hover:bg-orange-50 transition-all text-stone-600 hover:text-orange-600"
+                            className="p-2 border-2 border-transparent hover:border-blue-600 hover:bg-blue-50 transition-all text-stone-600 hover:text-blue-600"
                           >
                             <Edit2 className="w-4 h-4" />
                           </button>
@@ -329,8 +329,8 @@ export default function PantryPage() {
         {/* Empty State */}
         {!loadingItems && items.length === 0 && (
           <div className="bg-white p-12 text-center border-2 border-dashed border-stone-200">
-            <div className="bg-orange-50 w-20 h-20 border-2 border-orange-200 flex items-center justify-center mx-auto mb-6">
-              <Package className="w-10 h-10 text-orange-600" />
+            <div className="bg-blue-50 w-20 h-20 border-2 border-blue-200 flex items-center justify-center mx-auto mb-6">
+              <Package className="w-10 h-10 text-blue-600" />
             </div>
             <h3 className="text-2xl font-bold text-stone-900 mb-2">
               Your Pantry is Empty
@@ -341,7 +341,7 @@ export default function PantryPage() {
             </p>
             <Button
               onClick={() => setIsModalOpen(true)}
-              className="bg-orange-600 hover:bg-orange-700 text-white gap-2"
+              className="bg-blue-600 hover:bg-blue-700 text-white gap-2"
               size="lg"
             >
               <Plus className="w-5 h-5" />

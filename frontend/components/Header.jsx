@@ -22,7 +22,7 @@ export default async function Header() {
           className="flex items-center gap-2 group"
         >
           <Image
-            src="/orange-logo.png"
+            src="/blue-logo.png"
             alt="Servd Logo"
             width={60}
             height={60}
@@ -34,14 +34,14 @@ export default async function Header() {
         <div className="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-600">
           <Link
             href="/recipes"
-            className="hover:text-orange-600 transition-colors flex gap-1.5 items-center"
+            className="hover:text-blue-600 transition-colors flex gap-1.5 items-center"
           >
             <Cookie className="w-4 h-4" />
             My Recipes
           </Link>
           <Link
             href="/pantry"
-            className="hover:text-orange-600 transition-colors flex gap-1.5 items-center"
+            className="hover:text-blue-600 transition-colors flex gap-1.5 items-center"
           >
             <Refrigerator className="w-4 h-4" />
             My Pantry
@@ -60,7 +60,7 @@ export default async function Header() {
                   variant="outline"
                   className={`flex h-8 px-3 gap-1.5 rounded-full text-xs font-semibold transition-all ${
                     user.subscriptionTier === "pro"
-                      ? "bg-linear-to-r from-orange-600 to-amber-500 text-white border-none shadow-sm"
+                      ? "bg-linear-to-r from-blue-600 to-sky-500 text-white border-none shadow-sm"
                       : "bg-stone-200/50 text-stone-600 border-stone-200 cursor-pointer hover:bg-stone-300/50 hover:border-stone-300"
                   }`}
                 >
@@ -85,7 +85,7 @@ export default async function Header() {
             <SignInButton mode="modal">
               <Button
                 variant="ghost"
-                className="text-stone-600 hover:text-orange-600 hover:bg-orange-50 font-medium"
+                className="text-stone-600 hover:text-blue-600 hover:bg-blue-50 font-medium"
               >
                 Sign In
               </Button>

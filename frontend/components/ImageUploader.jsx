@@ -89,8 +89,8 @@ export default function ImageUploader({ onImageSelect, loading }) {
         {...getRootProps()}
         className={`relative w-full aspect-square border-2 border-dashed rounded-2xl transition-all cursor-pointer ${
           isDragActive
-            ? "border-orange-600 bg-orange-50 scale-[1.02]"
-            : "border-stone-300 bg-stone-50 hover:border-orange-400 hover:bg-orange-50/50"
+            ? "border-blue-600 bg-blue-50 scale-[1.02]"
+            : "border-stone-300 bg-stone-50 hover:border-blue-400 hover:bg-blue-50/50"
         }`}
       >
         <input {...getInputProps()} />
@@ -99,13 +99,13 @@ export default function ImageUploader({ onImageSelect, loading }) {
           {/* Icon */}
           <div
             className={`p-4 rounded-full transition-all ${
-              isDragActive ? "bg-orange-600 scale-110" : "bg-orange-100"
+              isDragActive ? "bg-blue-600 scale-110" : "bg-blue-100"
             }`}
           >
             {isDragActive ? (
               <ImageIcon className="w-8 h-8 text-white" />
             ) : (
-              <Camera className="w-8 h-8 text-orange-600" />
+              <Camera className="w-8 h-8 text-blue-600" />
             )}
           </div>
 
@@ -131,7 +131,7 @@ export default function ImageUploader({ onImageSelect, loading }) {
                   e.stopPropagation();
                   fileInputRef.current?.click();
                 }}
-                className="bg-orange-600 hover:bg-orange-700 text-white gap-2"
+                className="bg-blue-600 hover:bg-blue-700 text-white gap-2"
               >
                 <Camera className="w-4 h-4" />
                 Take Photo
@@ -145,7 +145,7 @@ export default function ImageUploader({ onImageSelect, loading }) {
                   e.stopPropagation();
                   open();
                 }}
-                className="border-orange-200 text-orange-700 hover:bg-orange-50 gap-2"
+                className="border-blue-200 text-blue-700 hover:bg-blue-50 gap-2"
               >
                 <Upload className="w-4 h-4" />
                 Browse Files

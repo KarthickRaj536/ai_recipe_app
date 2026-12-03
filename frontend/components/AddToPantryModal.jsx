@@ -167,7 +167,7 @@ export default function AddToPantryModal({ isOpen, onClose, onSuccess }) {
                 {selectedImage && !scanning && (
                   <Button
                     onClick={handleScan}
-                    className="w-full bg-orange-600 hover:bg-orange-700 text-white h-12 text-lg"
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white h-12 text-lg"
                     disabled={scanning}
                   >
                     {scanning ? (
@@ -281,7 +281,7 @@ export default function AddToPantryModal({ isOpen, onClose, onSuccess }) {
                     setManualItem({ ...manualItem, name: e.target.value })
                   }
                   placeholder="e.g., Chicken breast"
-                  className="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500"
+                  className="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                   disabled={adding}
                 />
               </div>
@@ -297,7 +297,7 @@ export default function AddToPantryModal({ isOpen, onClose, onSuccess }) {
                     setManualItem({ ...manualItem, quantity: e.target.value })
                   }
                   placeholder="e.g., 500g, 2 cups, 3 pieces"
-                  className="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500"
+                  className="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                   disabled={adding}
                 />
               </div>
@@ -305,7 +305,7 @@ export default function AddToPantryModal({ isOpen, onClose, onSuccess }) {
               <Button
                 type="submit"
                 disabled={adding}
-                className="flex-1 bg-orange-600 hover:bg-orange-700 text-white h-12 w-full"
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white h-12 w-full"
               >
                 {adding ? (
                   <>

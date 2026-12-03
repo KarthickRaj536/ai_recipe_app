@@ -24,7 +24,7 @@ export default async function LandingPage() {
             <div className="flex-1 text-center md:text-left">
               <Badge
                 variant="outline"
-                className="border-2 border-orange-600 text-orange-700 bg-orange-50 text-sm font-bold mb-6 uppercase tracking-wide"
+                className="border-2 border-blue-600 text-blue-700 bg-blue-50 text-sm font-bold mb-6 uppercase tracking-wide"
               >
                 <Flame className="mr-1" />
                 #1 AI Cooking Assistant
@@ -32,7 +32,7 @@ export default async function LandingPage() {
 
               <h1 className="text-6xl md:text-8xl font-bold mb-6 leading-[0.9] tracking-tight">
                 Turn your{" "}
-                <span className="italic underline decoration-4 decoration-orange-600">
+                <span className="italic underline decoration-4 decoration-blue-600">
                   leftovers
                 </span>{" "}
                 into <br />
@@ -82,7 +82,7 @@ export default async function LandingPage() {
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
-                            className="w-3 h-3 fill-orange-500 text-orange-500"
+                            className="w-3 h-3 fill-blue-500 text-blue-500"
                           />
                         ))}
                       </div>
@@ -119,7 +119,7 @@ export default async function LandingPage() {
               </div>
               <Badge
                 variant="secondary"
-                className="bg-transparent text-orange-500 text-sm uppercase tracking-wider font-medium border-none"
+                className="bg-transparent text-blue-500 text-sm uppercase tracking-wider font-medium border-none"
               >
                 {stat.label}
               </Badge>
@@ -146,11 +146,11 @@ export default async function LandingPage() {
               return (
                 <Card
                   key={index}
-                  className="border-2 border-stone-200 bg-white hover:border-orange-600 hover:shadow-lg transition-all group py-0"
+                  className="border-2 border-stone-200 bg-white hover:border-blue-600 hover:shadow-lg transition-all group py-0"
                 >
                   <CardContent className="p-8">
                     <div className="flex justify-between items-start mb-6">
-                      <div className="border-2 border-stone-200 bg-orange-50 p-3 group-hover:border-orange-600 group-hover:bg-orange-100 transition-colors">
+                      <div className="border-2 border-stone-200 bg-blue-50 p-3 group-hover:border-blue-600 group-hover:bg-blue-100 transition-colors">
                         <IconComponent className="w-6 h-6" />
                       </div>
                       <Badge
@@ -185,7 +185,7 @@ export default async function LandingPage() {
                 <div className="flex gap-6 items-start">
                   <Badge
                     variant="outline"
-                    className="text-6xl font-bold text-orange-500 border-none bg-transparent p-0 h-auto"
+                    className="text-6xl font-bold text-blue-500 border-none bg-transparent p-0 h-auto"
                   >
                     {item.step}
                   </Badge>

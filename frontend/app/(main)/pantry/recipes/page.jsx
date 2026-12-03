@@ -42,7 +42,7 @@ export default function PantryRecipesPage() {
         <div className="mb-8">
           <Link
             href="/pantry"
-            className="inline-flex items-center gap-2 text-stone-600 hover:text-orange-600 transition-colors mb-4 font-medium"
+            className="inline-flex items-center gap-2 text-stone-600 hover:text-blue-600 transition-colors mb-4 font-medium"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Pantry
@@ -64,7 +64,7 @@ export default function PantryRecipesPage() {
           {ingredientsUsed && (
             <div className="bg-white p-4 border-2 border-stone-200 mb-4">
               <div className="flex items-start gap-3">
-                <Package className="w-5 h-5 text-orange-600 mt-0.5 shrink-0" />
+                <Package className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />
                 <div>
                   <h3 className="font-bold text-stone-900 mb-1">
                     Your Available Ingredients:
@@ -79,19 +79,19 @@ export default function PantryRecipesPage() {
 
           {/* Usage Stats */}
           {recipesData !== undefined && (
-            <div className="bg-orange-50 p-4 border-2 border-orange-200 inline-flex items-center gap-3">
-              <Sparkles className="w-5 h-5 text-orange-600" />
+            <div className="bg-blue-50 p-4 border-2 border-blue-200 inline-flex items-center gap-3">
+              <Sparkles className="w-5 h-5 text-blue-600" />
               <div className="text-sm">
                 {recipesData.recommendationsLimit === "unlimited" ? (
                   <>
                     <span className="font-bold text-green-600">∞</span>
-                    <span className="text-orange-700 font-light">
+                    <span className="text-blue-700 font-light">
                       {" "}
                       Unlimited AI recommendations (Pro Plan)
                     </span>
                   </>
                 ) : (
-                  <span className="text-orange-700 font-light">
+                  <span className="text-blue-700 font-light">
                     Upgrade to Pro for unlimited AI recommendations
                   </span>
                 )}
@@ -164,8 +164,8 @@ export default function PantryRecipesPage() {
         {/* Empty Pantry State */}
         {!loading && recipes.length === 0 && recipesData?.success === false && (
           <div className="bg-white p-12 text-center border-2 border-dashed border-stone-200">
-            <div className="bg-orange-50 w-20 h-20 border-2 border-orange-200 flex items-center justify-center mx-auto mb-6">
-              <AlertCircle className="w-10 h-10 text-orange-600" />
+            <div className="bg-blue-50 w-20 h-20 border-2 border-blue-200 flex items-center justify-center mx-auto mb-6">
+              <AlertCircle className="w-10 h-10 text-blue-600" />
             </div>
             <h3 className="text-2xl font-bold text-stone-900 mb-2">
               Your Pantry is Empty
@@ -176,7 +176,7 @@ export default function PantryRecipesPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/pantry/scan">
-                <Button className="bg-orange-600 hover:bg-orange-700 text-white gap-2">
+                <Button className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
                   <Sparkles className="w-4 h-4" />
                   Scan with AI
                 </Button>
@@ -195,9 +195,9 @@ export default function PantryRecipesPage() {
 
         {/* Rate Limit Reached */}
         {!loading && recipesData === undefined && (
-          <div className="bg-linear-to-br from-orange-50 to-amber-50 p-12 text-center border-2 border-orange-200">
-            <div className="bg-orange-100 w-20 h-20 border-2 border-orange-200 flex items-center justify-center mx-auto mb-6">
-              <Sparkles className="w-10 h-10 text-orange-600" />
+          <div className="bg-linear-to-br from-blue-50 to-sky-50 p-12 text-center border-2 border-blue-200">
+            <div className="bg-blue-100 w-20 h-20 border-2 border-blue-200 flex items-center justify-center mx-auto mb-6">
+              <Sparkles className="w-10 h-10 text-blue-600" />
             </div>
             <h3 className="text-2xl font-bold text-stone-900 mb-2">
               Monthly Limit Reached
@@ -207,7 +207,7 @@ export default function PantryRecipesPage() {
               Upgrade to Pro for unlimited suggestions!
             </p>
             <PricingModal>
-              <Button className="bg-orange-600 hover:bg-orange-700 text-white gap-2">
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
                 <Sparkles className="w-4 h-4" />
                 Upgrade to Pro
               </Button>

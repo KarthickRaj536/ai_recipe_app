@@ -67,20 +67,20 @@ export default function PricingSection({ subscriptionTier = "free" }) {
         </Card>
 
         {/* Pro Plan */}
-        <Card className="relative border-2 border-orange-600 bg-orange-50">
-          <Badge className="absolute top-0 right-0 rounded-none rounded-bl-lg bg-orange-600 text-white font-bold uppercase tracking-wide border-none">
+        <Card className="relative border-2 border-blue-600 bg-blue-50">
+          <Badge className="absolute top-0 right-0 rounded-none rounded-bl-lg bg-blue-600 text-white font-bold uppercase tracking-wide border-none">
             MOST POPULAR
           </Badge>
 
           <CardHeader>
-            <CardTitle className="text-3xl font-bold text-orange-900">
+            <CardTitle className="text-3xl font-bold text-blue-900">
               Head Chef
             </CardTitle>
-            <div className="text-5xl font-bold text-orange-600">
+            <div className="text-5xl font-bold text-blue-600">
               $7.99
-              <span className="text-lg font-normal text-orange-400">/mo</span>
+              <span className="text-lg font-normal text-blue-400">/mo</span>
             </div>
-            <CardDescription className="text-orange-800/70 font-light text-base">
+            <CardDescription className="text-blue-800/70 font-light text-base">
               For the serious home cook.
             </CardDescription>
           </CardHeader>
@@ -95,9 +95,9 @@ export default function PricingSection({ subscriptionTier = "free" }) {
                 "Chef's Tips & Tricks",
                 "Ingredient Substitutions",
               ].map((item, i) => (
-                <li key={i} className="flex gap-3 text-orange-950">
-                  <Badge className="bg-orange-200 p-1 rounded-full h-6 w-6 flex items-center justify-center border-none">
-                    <Check className="h-4 w-4 text-orange-700" />
+                <li key={i} className="flex gap-3 text-blue-950">
+                  <Badge className="bg-blue-200 p-1 rounded-full h-6 w-6 flex items-center justify-center border-none">
+                    <Check className="h-4 w-4 text-blue-700" />
                   </Badge>
                   <span className="font-medium">{item}</span>
                 </li>
@@ -123,7 +123,7 @@ export default function PricingSection({ subscriptionTier = "free" }) {
               >
                 <Button
                   disabled={subscriptionTier === "pro"}
-                  className="w-full bg-orange-600 hover:bg-orange-700 disabled:bg-orange-400 disabled:cursor-not-allowed text-white"
+                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed text-white"
                 >
                   {subscriptionTier === "pro" ? "Subscribed" : "Subscribe Now"}
                 </Button>

@@ -42,7 +42,7 @@ export default function HowToCookModal() {
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <button className="hover:text-orange-600 transition-colors flex items-center gap-1.5 text-sm font-medium text-stone-600">
+        <button className="hover:text-blue-600 transition-colors flex items-center gap-1.5 text-sm font-medium text-stone-600">
           <ChefHat className="w-4 h-4" />
           How to Cook?
         </button>
@@ -51,7 +51,7 @@ export default function HowToCookModal() {
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-2xl font-serif font-bold flex items-center gap-2">
-            <ChefHat className="w-6 h-6 text-orange-600" />
+            <ChefHat className="w-6 h-6 text-blue-600" />
             How to Cook?
           </DialogTitle>
           <DialogDescription>
@@ -72,7 +72,7 @@ export default function HowToCookModal() {
                 value={recipeName}
                 onChange={(e) => setRecipeName(e.target.value)}
                 placeholder="e.g., Chicken Biryani, Chocolate Cake, Pasta Carbonara"
-                className="w-full px-4 py-3 pr-12 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 text-stone-900 placeholder:text-stone-400"
+                className="w-full px-4 py-3 pr-12 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-stone-900 placeholder:text-stone-400"
                 autoFocus
               />
               <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
@@ -80,8 +80,8 @@ export default function HowToCookModal() {
           </div>
 
           {/* Examples */}
-          <div className="bg-orange-50 rounded-xl p-4 border border-orange-100">
-            <h4 className="text-sm font-semibold text-orange-900 mb-2">
+          <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
+            <h4 className="text-sm font-semibold text-blue-900 mb-2">
               💡 Try These:
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -91,7 +91,7 @@ export default function HowToCookModal() {
                     key={example}
                     type="button"
                     onClick={() => setRecipeName(example)}
-                    className="px-3 py-1 bg-white text-orange-700 border border-orange-200 rounded-full text-sm hover:bg-orange-100 transition-colors"
+                    className="px-3 py-1 bg-white text-blue-700 border border-blue-200 rounded-full text-sm hover:bg-blue-100 transition-colors"
                   >
                     {example}
                   </button>
@@ -103,7 +103,7 @@ export default function HowToCookModal() {
           <Button
             type="submit"
             disabled={!recipeName.trim()}
-            className="flex-1 w-full bg-orange-600 hover:bg-orange-700 text-white h-12"
+            className="flex-1 w-full bg-blue-600 hover:bg-blue-700 text-white h-12"
           >
             <ChefHat className="w-5 h-5 mr-2" />
             Get Recipe

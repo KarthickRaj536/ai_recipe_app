@@ -26,7 +26,7 @@ export default function ProLockedSection({
             <PricingModal>
               <Button
                 variant="ghost"
-                className="text-orange-600 hover:text-orange-600"
+                className="text-blue-600 hover:text-blue-600"
               >
                 {ctaText}
               </Button>
