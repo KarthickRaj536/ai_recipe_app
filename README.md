@@ -1,5 +1,7 @@
 # 🍳 Servd
 
+[🚀 Visit Servd](https://ai-recipe-app-orcin.vercel.app)
+
 AI-powered recipe discovery and pantry management built with Next.js, FastAPI, Clerk, and Gemini.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
