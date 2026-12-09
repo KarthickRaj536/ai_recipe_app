@@ -19,6 +19,11 @@ class Settings(BaseSettings):
     # Secrets & Tokens
     API_TOKEN: str | None = None
     STRAPI_API_TOKEN: str | None = None  # legacy compatibility only
+
+    # Web Push (VAPID)
+    VAPID_PUBLIC_KEY: str | None = None
+    VAPID_PRIVATE_KEY: str | None = None
+    VAPID_CLAIM_EMAIL: str = "mailto:admin@example.com"
     
     # CORS
     CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]

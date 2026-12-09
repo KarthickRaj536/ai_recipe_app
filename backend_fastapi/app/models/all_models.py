@@ -65,6 +65,7 @@ class PantryItem(Base):
     name = Column(String, nullable=False)
     quantity = Column(String, nullable=True)
     image_url = Column("image_url", Text, nullable=True)
+    expires_at = Column("expires_at", DateTime(timezone=True), nullable=True)
     document_id = Column("document_id", String, nullable=True)
     published_at = Column("published_at", DateTime(timezone=True), nullable=True)
     created_at = Column("created_at", DateTime(timezone=True), server_default=func.now())
@@ -112,3 +113,14 @@ class SavedRecipe(Base):
 
     user = relationship("User", secondary=saved_recipes_user_links, back_populates="saved_recipes", uselist=False)
     recipe = relationship("Recipe", secondary=saved_recipes_recipe_links, back_populates="saved_by", uselist=False)
+
+
+class PushSubscription(Base):
+    __tablename__ = "push_subscriptions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("up_users.id", ondelete="CASCADE"), nullable=False, index=True)
+    endpoint = Column(Text, nullable=False, unique=True)
+    p256dh = Column(Text, nullable=False)
+    auth = Column(Text, nullable=False)
+    created_at = Column("created_at", DateTime(timezone=True), server_default=func.now())

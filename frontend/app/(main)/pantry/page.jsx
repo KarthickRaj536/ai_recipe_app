@@ -16,6 +16,7 @@ import {
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import PushNotificationButton from "@/components/PushNotificationButton";
 import useFetch from "@/hooks/use-fetch";
 import {
   getPantryItems,
@@ -91,7 +92,7 @@ export default function PantryPage() {
 
   // Start editing
   const startEdit = (item) => {
-    setEditingId(item.documentId);
+    setEditingId(item.documentId ?? item.id);
     setEditValues({
       name: item.name,
       quantity: item.quantity,
@@ -137,14 +138,17 @@ export default function PantryPage() {
             </div>
 
             {/* Add to Pantry Button - Desktop */}
-            <Button
-              onClick={() => setIsModalOpen(true)}
-              className="hidden md:flex bg-blue-600 hover:bg-blue-700 text-white gap-2"
-              size="lg"
-            >
-              <Plus className="w-5 h-5" />
-              Add to Pantry
-            </Button>
+            <div className="flex items-center gap-3">
+              <PushNotificationButton userId={1} />
+              <Button
+                onClick={() => setIsModalOpen(true)}
+                className="hidden md:flex bg-blue-600 hover:bg-blue-700 text-white gap-2"
+                size="lg"
+              >
+                <Plus className="w-5 h-5" />
+                Add to Pantry
+              </Button>
+            </div>
           </div>
 
           {/* Add to Pantry Button - Mobile (Full Width) */}
@@ -238,7 +242,7 @@ export default function PantryPage() {
                   key={item.documentId ?? item.id ?? idx}
                   className="bg-white p-5 border-2 border-stone-200 hover:border-blue-600 hover:shadow-lg transition-all"
                 >
-                  {editingId === item.documentId ? (
+                  {editingId !== null && editingId === (item.documentId ?? item.id) ? (
                     // Edit Mode
                     <div className="space-y-3">
                       <input
@@ -316,7 +320,13 @@ export default function PantryPage() {
                       </div>
 
                       <div className="text-xs text-stone-400">
-                        Added {new Date(item.createdAt).toLocaleDateString()}
+                        {(() => {
+                          const raw = item.createdAt ?? item.created_at;
+                          const d = raw ? new Date(raw) : null;
+                          return d && !isNaN(d.getTime())
+                            ? `Added ${d.toLocaleDateString()}`
+                            : "Added recently";
+                        })()}
                       </div>
                     </div>
                   )}

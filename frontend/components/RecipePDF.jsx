@@ -309,7 +309,7 @@ export function RecipePDF({ recipe }) {
             {recipe.tips && recipe.tips.length > 0 && (
               <View style={styles.tipsSection}>
                 <Text style={[styles.sectionTitle, { fontSize: 10, borderBottomColor: "#2563eb", color: "#1e40af", marginBottom: 6 }]}>
-                  Chef's Tips
+                  Chef&apos;s Tips
                 </Text>
                 {recipe.tips.map((tip, i) => (
                   <Text key={i} style={styles.tipText}>
