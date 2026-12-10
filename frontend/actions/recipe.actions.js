@@ -167,8 +167,8 @@ Return ONLY a valid JSON object with this exact structure (no markdown, no expla
   "description": "Brief 2-3 sentence description of the dish",
   "category": "Must be ONE of these EXACT values: breakfast, lunch, dinner, snack, dessert",
   "cuisine": "Must be ONE of these EXACT values: italian, chinese, mexican, indian, american, thai, japanese, mediterranean, french, korean, vietnamese, spanish, greek, turkish, moroccan, brazilian, caribbean, middle-eastern, british, german, portuguese, other",
-  "prepTime": "Time in minutes (number only)",
-  "cookTime": "Time in minutes (number only)",
+  "prepTime": "Realistic prep time in minutes for this specific dish (number only, vary by complexity)",
+  "cookTime": "Realistic cook time in minutes for this specific dish (number only, vary by cooking method)",
   "servings": "Number of servings (number only)",
   "ingredients": [
     {
@@ -572,8 +572,8 @@ Return ONLY a valid JSON array (no markdown, no explanations):
     "missingIngredients": ["ingredient1", "ingredient2"],
     "category": "breakfast|lunch|dinner|snack|dessert",
     "cuisine": "italian|chinese|mexican|etc",
-    "prepTime": 20,
-    "cookTime": 30,
+    "prepTime": "Realistic prep time in minutes for this specific dish (number only)",
+    "cookTime": "Realistic cook time in minutes for this specific dish (number only)",
     "servings": 4
   }
 ]

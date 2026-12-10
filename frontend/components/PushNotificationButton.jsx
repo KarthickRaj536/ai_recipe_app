@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Bell, BellRing } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -21,6 +21,16 @@ function urlBase64ToUint8Array(base64String) {
 export default function PushNotificationButton({ userId }) {
   const [subscribed, setSubscribed] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+    navigator.serviceWorker.getRegistration("/sw.js").then((reg) => {
+      if (!reg) return;
+      reg.pushManager.getSubscription().then((sub) => {
+        if (sub) setSubscribed(true);
+      });
+    });
+  }, []);
 
   const handleSubscribe = async () => {
     if (!("serviceWorker" in navigator) || !("PushManager" in window)) {

@@ -327,6 +327,18 @@ export default function PantryPage() {
                             ? `Added ${d.toLocaleDateString()}`
                             : "Added recently";
                         })()}
+                        {(() => {
+                          const expRaw = item.expiresAt ?? item.expires_at;
+                          const exp = expRaw ? new Date(expRaw) : null;
+                          if (!exp || isNaN(exp.getTime())) return null;
+                          const daysLeft = Math.ceil((exp.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+                          const urgent = daysLeft <= 3;
+                          return (
+                            <span className={`ml-2 font-medium ${urgent ? "text-red-600" : "text-stone-500"}`}>
+                              • {daysLeft < 0 ? "Expired" : daysLeft === 0 ? "Expires today" : `Expires ${exp.toLocaleDateString()}`}
+                            </span>
+                          );
+                        })()}
                       </div>
                     </div>
                   )}

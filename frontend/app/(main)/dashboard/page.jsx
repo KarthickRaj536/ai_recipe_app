@@ -8,6 +8,7 @@ import {
   getRecipeOfTheDay,
   getCategories,
   getAreas,
+  getMealsByArea,
 } from "@/actions/mealdb.actions";
 import { getCategoryEmoji, getCountryFlag } from "@/lib/data";
 
@@ -20,9 +21,22 @@ export default async function DashboardPage() {
   const recipeOfTheDay = recipeData?.recipe;
   const categories = categoriesData?.categories || [];
   const rawAreas = areasData?.areas || [];
-  const areas = Array.from(
+  const candidateAreas = Array.from(
     new Map(rawAreas.map((item) => [item.strArea, item])).values()
+  ).filter(
+    (item) =>
+      item.strArea &&
+      item.strArea !== "Unknown" &&
+      getCountryFlag(item.strArea) !== getCountryFlag("__unknown__")
   );
+
+  const areaMealChecks = await Promise.all(
+    candidateAreas.map(async (item) => {
+      const res = await getMealsByArea(item.strArea);
+      return res?.meals?.length > 0 ? item : null;
+    })
+  );
+  const areas = areaMealChecks.filter(Boolean);
 
   return (
     <div className="min-h-screen bg-stone-50 py-16 px-4">

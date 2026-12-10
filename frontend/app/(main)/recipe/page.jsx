@@ -274,7 +274,9 @@ function RecipeContent() {
               <div className="flex items-center gap-2">
                 <Clock className="w-5 h-5 text-blue-600" />
                 <span className="font-medium">
-                  {parseInt(recipe.prepTime) + parseInt(recipe.cookTime)} mins
+                  {(parseInt(recipe.prepTime ?? recipe.prep_time, 10) || 0) +
+                    (parseInt(recipe.cookTime ?? recipe.cook_time, 10) || 0)}{" "}
+                  mins
                   total
                 </span>
               </div>
